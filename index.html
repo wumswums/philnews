@@ -9,775 +9,604 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink:        #1f1f1f;
-    --ink-2:      #4a4a4a;
-    --muted:      #8a8a8a;
-    --line:       #ececec;
-    --bg:         #ffffff;
-    --surface:    #ffffff;
-    --surface-2:  #fafafa;
-    --accent:     #ff5a36;
-    --accent-soft:#fff1ec;
-    --success:    #0a8a5c;
-    --success-soft:#e8f6ef;
-    --danger:     #c43b3b;
-    --danger-soft:#fdeaea;
-    --warn:       #c26a00;
-    --warn-soft:  #fff7e6;
-    --radius:     12px;
-    --radius-sm:  8px;
-    --shadow-sm:  0 1px 2px rgba(0,0,0,0.04);
+    --ink:#1f1f1f; --ink-2:#4a4a4a; --muted:#8a8a8a; --line:#ececec;
+    --bg:#fff; --surface:#fff; --surface-2:#fafafa;
+    --accent:#ff5a36; --accent-soft:#fff1ec;
+    --success:#0a8a5c; --success-soft:#e8f6ef;
+    --danger:#c43b3b; --danger-soft:#fdeaea;
+    --warn:#c26a00; --warn-soft:#fff7e6;
+    --good:#1b7f4a; --good-soft:#eaf6ef;
+    --radius:12px; --radius-sm:8px;
+    --shadow-sm:0 1px 2px rgba(0,0,0,0.04);
   }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: var(--surface-2);
-    color: var(--ink);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: 14px;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* Top nav */
-  .topbar { background: var(--bg); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
-  .topbar-inner { max-width: 1200px; margin: 0 auto; padding: 0 28px; height: 60px; display: flex; align-items: center; gap: 32px; }
-  .brand { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
-  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-  .nav { display: flex; gap: 4px; flex: 1; }
-  .nav a { color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: 14px; padding: 8px 12px; border-radius: 8px; }
-  .nav a:hover { background: var(--surface-2); color: var(--ink); }
-  .nav a.active { background: var(--surface-2); color: var(--ink); font-weight: 600; }
-  .top-right { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
-  .avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 12px; }
-
-  .page { max-width: 1200px; margin: 0 auto; padding: 28px; }
-  .page-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
-  .page-title { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
-  .page-sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
-  .header-meta { display: flex; gap: 8px; }
-  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--ink-2); }
-  .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
-
-  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); }
-  .col-12 { grid-column: span 12; }
-  .col-8 { grid-column: span 8; }
-  .col-6 { grid-column: span 6; }
-  .col-4 { grid-column: span 4; }
-
-  .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  .card-title { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
-  .card-title .emoji { width: 26px; height: 26px; display: grid; place-items: center; background: var(--accent-soft); border-radius: 8px; font-size: 14px; }
-  .card-meta { color: var(--muted); font-size: 12px; }
-
-  /* TL;DR */
-  .tldr { background: linear-gradient(135deg, #fff6f3 0%, #ffffff 70%); border: 1px solid #ffd9cc; }
-  .tldr ul { margin: 0; padding-left: 18px; columns: 2; column-gap: 32px; }
-  .tldr li { margin: 4px 0; break-inside: avoid; font-size: 14px; color: var(--ink-2); }
-  .tldr li strong { color: var(--ink); }
-
-  /* Weather */
-  .weather-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .wx { background: var(--surface-2); border-radius: var(--radius-sm); padding: 14px; }
-  .wx h4 { margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-  .wx-today { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
-  .wx-temp { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
-  .wx-cond { color: var(--ink-2); font-size: 13px; }
-  .wx-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line); }
-  .wx-row span:first-child { color: var(--muted); }
-
-  /* Condensed news list */
-  .feed { list-style: none; padding: 0; margin: 0; }
-  .feed-item { border-top: 1px solid var(--line); }
-  .feed-item:first-child { border-top: 0; }
-  .feed-toggle {
-    width: 100%;
-    background: none;
-    border: 0;
-    padding: 10px 0;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    text-align: left;
-    cursor: pointer;
-    font-family: inherit;
-    color: var(--ink);
-  }
-  .feed-toggle:hover .feed-title { color: var(--accent); }
-  .feed-idx {
-    min-width: 20px; height: 20px; border-radius: 5px;
-    background: var(--surface-2); color: var(--muted);
-    display: grid; place-items: center; font-size: 11px; font-weight: 600;
-    margin-top: 2px; flex-shrink: 0;
-  }
-  .feed-body { flex: 1; min-width: 0; }
-  .feed-title { font-weight: 600; font-size: 14px; line-height: 1.35; display: block; }
-  .feed-sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
-  .feed-caret {
-    color: var(--muted); font-size: 10px; margin-left: 8px; margin-top: 6px;
-    transition: transform 0.2s;
-  }
-  .feed-item.open .feed-caret { transform: rotate(90deg); }
-  .feed-reader {
-    display: none;
-    padding: 4px 4px 16px 32px;
-    font-size: 13.5px;
-    line-height: 1.65;
-    color: var(--ink-2);
-    background: linear-gradient(180deg, #fdfdfd 0%, transparent 100%);
-    border-left: 2px solid var(--accent-soft);
-    margin-left: 10px;
-  }
-  .feed-item.open .feed-reader { display: block; }
-  .feed-reader h5 { margin: 8px 0 6px; font-size: 13px; color: var(--ink); font-weight: 600; }
-  .feed-reader p { margin: 6px 0; }
-  .feed-reader .orig {
-    display: inline-block; margin-top: 8px;
-    font-size: 12px; color: var(--muted); text-decoration: none;
-  }
-  .feed-reader .orig:hover { color: var(--accent); }
-
-  /* Must-read callout */
-  .must { margin-top: 14px; padding: 10px 12px; background: var(--warn-soft); border: 1px solid #ffe2b3; border-radius: var(--radius-sm); font-size: 13px; color: #5a3a00; }
-  .must-label { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warn); margin-right: 8px; }
-
-  /* Restaurant */
-  .rest-name { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; margin: 4px 0 2px; }
-  .rest-addr { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
-  .rest-addr a { color: var(--accent); text-decoration: none; }
-  .rest-body { color: var(--ink-2); font-size: 14px; }
-  .tag { display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px; margin-right: 6px; }
-
-  /* Events with calendar-style date */
-  .events { list-style: none; padding: 0; margin: 0; }
-  .event {
-    display: flex; gap: 12px; padding: 10px 0;
-    border-top: 1px solid var(--line);
-    align-items: flex-start;
-  }
-  .event:first-child { border-top: 0; }
-  .cal {
-    flex-shrink: 0;
-    width: 48px; height: 52px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    overflow: hidden;
-    text-align: center;
-    background: var(--bg);
-  }
-  .cal .cal-m {
-    background: var(--accent);
-    color: #fff;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    padding: 2px 0 1px;
-    text-transform: uppercase;
-  }
-  .cal .cal-d { font-size: 20px; font-weight: 700; line-height: 1.1; padding-top: 4px; letter-spacing: -0.02em; }
-  .cal .cal-dow { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; padding-bottom: 3px; }
-  .event-body { flex: 1; min-width: 0; }
-  .event-title { font-weight: 600; font-size: 14px; line-height: 1.3; }
-  .event-title a { color: var(--ink); text-decoration: none; }
-  .event-title a:hover { color: var(--accent); }
-  .event-meta { color: var(--muted); font-size: 12px; margin-top: 2px; }
-  .event-cat {
-    display: inline-block; font-size: 10.5px; font-weight: 600;
-    text-transform: uppercase; letter-spacing: 0.06em;
-    padding: 2px 6px; border-radius: 4px; margin-right: 6px;
-  }
-  .cat-sport { background: #e8f0ff; color: #2756c6; }
-  .cat-culture { background: #f3ebff; color: #6b2cbf; }
-  .cat-music { background: var(--accent-soft); color: var(--accent); }
-
-  /* Ticker row */
-  .tickers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
-  .ticker { background: var(--surface-2); border-radius: var(--radius-sm); padding: 12px 14px; }
-  .ticker-sym { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
-  .ticker-name { font-size: 11px; color: var(--muted); margin-top: 1px; }
-  .ticker-price { font-size: 20px; font-weight: 700; margin-top: 6px; letter-spacing: -0.01em; }
-  .ticker-chg { font-size: 12px; font-weight: 600; margin-top: 2px; }
-  .ticker-chg.up { color: var(--success); }
-  .ticker-chg.down { color: var(--danger); }
-
-  /* Bull / Bear lists */
-  .bb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
-  .bb-col h5 {
-    margin: 0 0 8px;
-    font-size: 11.5px; font-weight: 700;
-    letter-spacing: 0.08em; text-transform: uppercase;
-  }
-  .bb-col.bull h5 { color: var(--success); }
-  .bb-col.bear h5 { color: var(--danger); }
-  .bb-list { list-style: none; padding: 0; margin: 0; }
-  .bb-list li {
-    padding: 7px 10px; border-radius: 6px;
-    font-size: 13px; margin-bottom: 4px;
-    display: flex; align-items: baseline; gap: 8px;
-  }
-  .bb-list li.bull { background: var(--success-soft); }
-  .bb-list li.bear { background: var(--danger-soft); }
-  .bb-ticker { font-weight: 700; font-size: 12px; min-width: 52px; }
-  .bb-list li.bull .bb-ticker { color: var(--success); }
-  .bb-list li.bear .bb-ticker { color: var(--danger); }
-  .bb-note { color: var(--ink-2); }
-
-  /* Google trends */
-  .trends { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-  .trend {
-    display: flex; align-items: center; gap: 10px;
-    padding: 8px 10px; background: var(--surface-2);
-    border-radius: 8px; font-size: 13px;
-  }
-  .trend-rank {
-    width: 22px; height: 22px; border-radius: 50%;
-    background: var(--bg); border: 1px solid var(--line);
-    display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--muted);
-    flex-shrink: 0;
-  }
-  .trend-term { flex: 1; font-weight: 500; }
-  .trend-delta { font-size: 11px; font-weight: 600; color: var(--success); }
-  .trend-region { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-
-  footer { text-align: center; color: var(--muted); font-size: 12px; margin: 40px 0 20px; }
-
-  @media (max-width: 960px) {
-    .col-8, .col-6, .col-4 { grid-column: span 12; }
-    .tldr ul { columns: 1; }
-    .tickers { grid-template-columns: 1fr; }
-    .bb-grid { grid-template-columns: 1fr; }
-    .trends { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 640px) {
-    .topbar-inner { padding: 0 16px; gap: 16px; }
-    .nav { display: none; }
-    .page { padding: 20px 16px; }
-    .weather-row { grid-template-columns: 1fr; }
-    .page-title { font-size: 22px; }
-  }
+  *{box-sizing:border-box} html,body{margin:0;padding:0}
+  body{background:var(--surface-2);color:var(--ink);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .topbar{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .topbar-inner{max-width:1200px;margin:0 auto;padding:0 28px;height:60px;display:flex;align-items:center;gap:32px}
+  .brand{font-weight:800;font-size:20px;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px}
+  .brand-dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+  .nav{display:flex;gap:4px;flex:1}
+  .nav a{color:var(--ink-2);text-decoration:none;font-weight:500;font-size:14px;padding:8px 12px;border-radius:8px}
+  .nav a:hover{background:var(--surface-2);color:var(--ink)}
+  .date{color:var(--muted);font-size:13px}
+  .wrap{max-width:1200px;margin:0 auto;padding:28px}
+  .hero{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px;gap:24px;flex-wrap:wrap}
+  h1{font-size:30px;font-weight:800;letter-spacing:-0.02em;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+  .col-12{grid-column:span 12}.col-8{grid-column:span 8}.col-6{grid-column:span 6}.col-4{grid-column:span 4}
+  @media (max-width:900px){.col-8,.col-6,.col-4{grid-column:span 12}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm)}
+  .card h2{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin:0 0 14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .card h2 .h-actions a{font-size:11px;color:var(--accent);text-decoration:none;font-weight:600;letter-spacing:0}
+  .tldr-card{background:linear-gradient(180deg,var(--accent-soft) 0%,#fff 60%);border-color:#ffd8c8}
+  .tldr-title{font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px}
+  .tldr ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 20px}
+  .tldr li a{display:block;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px;color:var(--ink);text-decoration:none}
+  .tldr li a:hover{color:var(--accent)}
+  .tldr .tag{display:inline-block;background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;margin-right:8px;letter-spacing:0.04em}
+  /* weather */
+  .weather{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .wx{padding:14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2)}
+  .wx-city{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;font-weight:600}
+  .wx-temp{font-size:32px;font-weight:800;margin:4px 0}
+  .wx-desc{font-size:13px;color:var(--ink-2)}
+  .wx-rain{margin-top:6px;font-size:12px;color:var(--accent);font-weight:600}
+  .wx-links{margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;font-size:12px}
+  .wx-links a{color:var(--accent);text-decoration:none;font-weight:600}
+  /* news list compact */
+  .feed{display:flex;flex-direction:column}
+  .feed-item{border-bottom:1px solid var(--line);padding:10px 0}
+  .feed-item:last-child{border-bottom:none}
+  .feed-head{cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+  .feed-num{font-size:11px;font-weight:700;color:var(--muted);min-width:18px;padding-top:2px}
+  .feed-title{font-size:14px;font-weight:600;line-height:1.35;flex:1}
+  .feed-src{font-size:11px;color:var(--muted);margin-top:2px}
+  .feed-toggle{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:0.04em;user-select:none}
+  .feed-reader{display:none;margin-top:10px;padding:12px 14px;background:var(--surface-2);border-radius:var(--radius-sm);font-size:13px;color:var(--ink-2);line-height:1.6}
+  .feed-reader a{color:var(--accent);font-weight:600;text-decoration:none}
+  .feed-item.open .feed-reader{display:block}
+  .feed-item.open .feed-toggle::after{content:' ▾'}
+  .feed-toggle::after{content:' ▸'}
+  /* ticker */
+  .tickers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .ticker{padding:12px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2);text-decoration:none;color:inherit;display:block;transition:border-color .15s}
+  .ticker:hover{border-color:var(--accent)}
+  .watch li a{color:inherit;text-decoration:none;display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%}
+  .watch li a:hover .wsym{color:var(--accent)}
+  .ticker-sym{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:0.06em}
+  .ticker-px{font-size:18px;font-weight:800;margin-top:2px}
+  .ticker-ch{font-size:12px;font-weight:600}
+  .ticker-ch.up{color:var(--success)}.ticker-ch.dn{color:var(--danger)}
+  /* watchlists */
+  .watch{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .watch h3{font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin:0 0 8px;font-weight:700}
+  .watch h3.bull{color:var(--success)}.watch h3.bear{color:var(--danger)}
+  .watch ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+  .watch li{padding:8px 10px;border-radius:6px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .watch li.bull{background:var(--success-soft)}.watch li.bear{background:var(--danger-soft)}
+  .watch .wsym{font-weight:800}
+  .watch .wnote{color:var(--ink-2);font-size:11px;text-align:right;flex:1}
+  /* events calendar style */
+  .events{display:flex;flex-direction:column;gap:10px}
+  .event{display:flex;gap:14px;align-items:stretch;padding:10px;border:1px solid var(--line);border-radius:var(--radius-sm);text-decoration:none;color:inherit;transition:border-color .15s}
+  .event:hover{border-color:var(--accent)}
+  .cal{min-width:58px;width:58px;text-align:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,0.05);display:flex;flex-direction:column}
+  .cal-m{background:var(--accent);color:#fff;font-size:10px;font-weight:800;letter-spacing:0.1em;padding:3px 0;text-transform:uppercase;border-bottom:1px solid rgba(0,0,0,0.08)}
+  .cal-d{font-size:22px;font-weight:800;line-height:1.1;padding:4px 0 0;color:var(--ink)}
+  .cal-dow{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;padding:0 0 5px;font-weight:700}
+  .ev-body{flex:1}
+  .ev-title{font-weight:700;font-size:14px;line-height:1.3}
+  .ev-meta{font-size:12px;color:var(--muted);margin-top:2px}
+  .ev-cat{display:inline-block;font-size:10px;background:var(--accent-soft);color:var(--accent);padding:2px 6px;border-radius:4px;font-weight:700;letter-spacing:0.04em;margin-right:6px;text-transform:uppercase}
+  /* trends tabs */
+  .tabs{display:flex;gap:4px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+  .tab{padding:6px 10px;cursor:pointer;font-size:12px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tab.active{color:var(--accent);border-color:var(--accent)}
+  .trends{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;display:none}
+  .trends.active{display:grid}
+  .trends li{font-size:13px;padding:4px 0;border-bottom:1px dashed var(--line);display:flex;gap:8px;align-items:baseline}
+  .trends li a{color:var(--ink);text-decoration:none;flex:1}
+  .trends li a:hover{color:var(--accent)}
+  .trends .rank{color:var(--muted);font-weight:700;font-size:11px;min-width:18px}
+  /* social buzz */
+  .buzz{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .buzz h3{font-size:11px;text-transform:uppercase;letter-spacing:0.06em;margin:0 0 10px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .buzz-ic{width:18px;height:18px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:800}
+  .buzz-ic.rd{background:#ff4500}.buzz-ic.x{background:#000}
+  .buzz ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+  .buzz li{font-size:12.5px;line-height:1.35;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .buzz li a{color:var(--ink);text-decoration:none}
+  .buzz li a:hover{color:var(--accent)}
+  .buzz-meta{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+  /* good news */
+  .good-card{background:linear-gradient(180deg,var(--good-soft) 0%,#fff 70%);border-color:#c7e6d4}
+  .good-card h2{color:var(--good)}
+  .good-item{padding:10px 0;border-bottom:1px dashed #cfe6d7}
+  .good-item:last-child{border-bottom:none}
+  .good-title{font-weight:700;font-size:14px;line-height:1.3}
+  .good-src{font-size:11px;color:var(--muted);margin-top:2px}
+  .good-body{font-size:13px;color:var(--ink-2);margin-top:4px}
+  /* restaurant */
+  .resto{display:flex;gap:16px;align-items:flex-start}
+  .resto-emoji{font-size:40px;line-height:1}
+  .resto-name{font-size:18px;font-weight:800}
+  .resto-meta{font-size:12px;color:var(--muted);margin:2px 0 8px}
+  .resto-note{font-size:13px;color:var(--ink-2)}
+  /* "really need to see" */
+  .pullq{margin-top:14px;padding:10px 12px;background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:4px;font-size:12.5px;color:var(--ink-2);font-style:italic}
+  .footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0}
 </style>
 </head>
 <body>
-
-<div class="topbar">
+<header class="topbar">
   <div class="topbar-inner">
-    <div class="brand"><span class="brand-dot"></span> Philnews</div>
+    <div class="brand"><span class="brand-dot"></span>Philnews</div>
     <nav class="nav">
-      <a href="#" class="active">Today</a>
+      <a href="#tldr">TL;DR</a>
       <a href="#weather">Weather</a>
       <a href="#austria">Austria</a>
       <a href="#markets">Markets</a>
       <a href="#ai">AI &amp; Tech</a>
-      <a href="#vienna">Vienna</a>
+      <a href="#events">Events</a>
       <a href="#trends">Trends</a>
+      <a href="#good">Good news</a>
+      <a href="#resto">Restaurant</a>
     </nav>
-    <div class="top-right">
-      <span>Philipp</span>
-      <div class="avatar">P</div>
-    </div>
+    <div class="date" id="today">Thursday, 23 April 2026</div>
   </div>
-</div>
+</header>
 
-<div class="page">
-
-  <div class="page-header">
+<main class="wrap">
+  <section class="hero">
     <div>
-      <h1 class="page-title">Good morning, Philipp</h1>
-      <div class="page-sub">Wednesday, April 15, 2026 &middot; Your daily digest</div>
+      <h1>Good morning, Philipp.</h1>
+      <div class="sub">Your 7 AM digest. Weekdays only. Made for reading.</div>
     </div>
-    <div class="header-meta">
-      <span class="pill"><span class="dot"></span> Live</span>
-      <span class="pill">Next edition Thu 07:00</span>
-    </div>
-  </div>
+  </section>
 
-  <div class="grid">
+  <section class="grid">
 
     <!-- TL;DR -->
-    <div class="card tldr col-12">
-      <div class="card-head">
-        <div class="card-title"><span class="emoji">&#9889;</span> TL;DR</div>
-        <span class="card-meta">7 takeaways</span>
+    <div class="col-12 card tldr-card" id="tldr">
+      <div class="tldr-title">TL;DR — what you actually need today</div>
+      <div class="tldr">
+        <ul>
+          <li><a href="#weather">Vienna 20°, sunny breaks. Vorchdorf overcast, showers this afternoon.</a></li>
+          <li><a href="#austria">Ex-Diplomat Peterlik im Novichok-Fall freigesprochen. ORF-Krise um Prantner.</a></li>
+          <li><a href="#markets">Tech sell-off: MSFT -3.3%, Tesla $25B capex surprise. BTC $77.7k. Brent $103.</a></li>
+          <li><a href="#ai">Google launches TPU 8 chips, 3x faster. Thinking Machines Lab deal.</a></li>
+          <li><a href="#events">Eishockey AT vs CZ tonight 19:00. Genetikk Saturday. Christopher Cross Wed.</a></li>
+          <li><a href="#trends">Tesla capex, Google TPU, Hormuz blockade trending worldwide.</a></li>
+          <li><a href="#good">School janitor accepted at Yale Med. Principal crowned prom king.</a></li>
+          <li><a href="#resto">Restaurant pick: Mochi, 1st district.</a></li>
+        </ul>
       </div>
-      <ul>
-        <li><strong>Wetter Wien</strong> &middot; Regen heute, 13&deg;C; morgen trockener.</li>
-        <li><strong>Vorchdorf</strong> &middot; bedeckt &amp; k&uuml;hl; Freitag Nachmittag Schauer m&ouml;glich.</li>
-        <li><strong>&Ouml;sterreich</strong> &middot; OMV vs. Regierung beim Diesel-Preisdeckel.</li>
-        <li><strong>Markets</strong> &middot; S&amp;P 500 nahe ATH; BTC bei $73.8k; AAPL/MSFT stabil.</li>
-        <li><strong>AI</strong> &middot; OpenAI GPT-5.4-Cyber; Anthropic Alignment-Meilenstein.</li>
-        <li><strong>Wien</strong> &middot; The Notwist heute, Marathon Sonntag.</li>
-        <li><strong>Restaurant</strong> &middot; Mast Weinbistro &mdash; in Bruder-Manier.</li>
-      </ul>
     </div>
 
     <!-- Weather -->
-    <div class="card col-6" id="weather">
-      <div class="card-head">
-        <div class="card-title"><span class="emoji">&#9730;</span> Weather</div>
-        <span class="card-meta">Next 3 days</span>
-      </div>
-      <div class="weather-row">
+    <div class="col-6 card" id="weather">
+      <h2>Weather <span class="h-actions"><a href="#weather">go →</a></span></h2>
+      <div class="weather">
         <div class="wx">
-          <h4>Vienna</h4>
-          <div class="wx-today"><div class="wx-temp">13&deg;</div><div class="wx-cond">Rain &middot; 80%</div></div>
-          <div class="wx-row"><span>Thu</span><span>14&deg; &middot; Partly cloudy</span></div>
-          <div class="wx-row"><span>Fri</span><span>17&deg; &middot; Sunny</span></div>
+          <div class="wx-city">Vienna</div>
+          <div class="wx-temp">20°</div>
+          <div class="wx-desc">Partly cloudy, sunshine breaks through</div>
+          <div class="wx-rain">Rain 10% · high 20° / low 9°</div>
         </div>
         <div class="wx">
-          <h4>Vorchdorf</h4>
-          <div class="wx-today"><div class="wx-temp">14&deg;</div><div class="wx-cond">Cloudy</div></div>
-          <div class="wx-row"><span>Thu</span><span>Cool, overcast</span></div>
-          <div class="wx-row"><span>Fri</span><span>17&ndash;21&deg; &middot; PM showers</span></div>
+          <div class="wx-city">Vorchdorf</div>
+          <div class="wx-temp">15°</div>
+          <div class="wx-desc">Overcast, heavy showers this afternoon</div>
+          <div class="wx-rain">Rain 70% · high 16° / low 7°</div>
         </div>
       </div>
-      <div class="must"><span class="must-label">Must see</span>Jacke &amp; Regenschirm in Wien heute. Freitag Nachmittag Gewitter im Almtal m&ouml;glich.</div>
+      <div class="wx-links">
+        <a href="https://www.ventusky.com/?p=48.2;16.37;9&l=temperature-2m" target="_blank" rel="noopener">Ventusky radar →</a>
+        <a href="https://www.meteoblue.com/en/weather/week/vienna_austria_2761369" target="_blank" rel="noopener">Vienna 7-day (meteoblue) →</a>
+        <a href="https://www.meteoblue.com/en/weather/week/vorchdorf_austria_2762372" target="_blank" rel="noopener">Vorchdorf 7-day →</a>
+        <a href="https://www.zamg.ac.at/cms/de/wetter" target="_blank" rel="noopener">GeoSphere Austria →</a>
+      </div>
+      <div class="pullq">Vienna is pleasant today, sunglasses and a light layer. Umbrella for Vorchdorf from lunchtime.</div>
     </div>
 
-    <!-- Restaurant -->
-    <div class="card col-6">
-      <div class="card-head">
-        <div class="card-title"><span class="emoji">&#127869;</span> Restaurant pick</div>
-        <span class="card-meta">Daily</span>
+    <!-- Austria news (in German) -->
+    <div class="col-6 card" id="austria">
+      <h2>Österreich — Top 5</h2>
+      <div class="feed">
+        <div class="feed-item">
+          <div class="feed-head" onclick="togglePhil(this)">
+            <div class="feed-num">01</div>
+            <div style="flex:1">
+              <div class="feed-title">Peterlik-Freispruch: Ex-Diplomat im Novichok-Fall freigesprochen</div>
+              <div class="feed-src">Der Standard · Justiz</div>
+            </div>
+            <div class="feed-toggle">Lesen</div>
+          </div>
+          <div class="feed-reader">Ein Wiener Strafgericht hat den ehemaligen Spitzenbeamten Johannes Peterlik vom Vorwurf des Amtsmissbrauchs freigesprochen. Es ging um die Weitergabe eines vertraulichen OPCW-Berichts mit der Novichok-Formel.</div>
+        </div>
+        <div class="feed-item">
+          <div class="feed-head" onclick="togglePhil(this)">
+            <div class="feed-num">02</div>
+            <div style="flex:1">
+              <div class="feed-title">ORF-Krise: Druck auf Stiftungsrat Prantner wächst nach Leaks</div>
+              <div class="feed-src">Kurier · Medien</div>
+            </div>
+            <div class="feed-toggle">Lesen</div>
+          </div>
+          <div class="feed-reader">Geleakte interne Dokumente zeigen politische Interventionen, Machtkämpfe und frühere Vorwürfe gegen ORF-Stiftungsrat Thomas Prantner. Der Rücktritt wird parteiübergreifend gefordert.</div>
+        </div>
+        <div class="feed-item">
+          <div class="feed-head" onclick="togglePhil(this)">
+            <div class="feed-num">03</div>
+            <div style="flex:1">
+              <div class="feed-title">Wohnbau: Österreich fehlen mehr als 5.000 leistbare Wohnungen</div>
+              <div class="feed-src">Die Presse · Wirtschaft</div>
+            </div>
+            <div class="feed-toggle">Lesen</div>
+          </div>
+          <div class="feed-reader">Die gemeinnützigen Bauvereinigungen haben im Vorjahr nur 11.900 Wohnungen fertiggestellt, ein Minus von 13% gegenüber 2024. Der Mangel an leistbarem Wohnraum verschärft sich weiter.</div>
+        </div>
+        <div class="feed-item">
+          <div class="feed-head" onclick="togglePhil(this)">
+            <div class="feed-num">04</div>
+            <div style="flex:1">
+              <div class="feed-title">Nemak schließt Werk in Herzogenburg, 330 Jobs betroffen</div>
+              <div class="feed-src">ORF NÖ · Wirtschaft</div>
+            </div>
+            <div class="feed-toggle">Lesen</div>
+          </div>
+          <div class="feed-reader">Der Autozulieferer Nemak kündigt die Schließung seines Standorts in Herzogenburg bis nächstes Jahr an. Rund 330 Beschäftigte sind betroffen, Verhandlungen mit dem Betriebsrat laufen.</div>
+        </div>
+        <div class="feed-item">
+          <div class="feed-head" onclick="togglePhil(this)">
+            <div class="feed-num">05</div>
+            <div style="flex:1">
+              <div class="feed-title">AfD holt sich FPÖ-Beratung für Weg in die Regierung</div>
+              <div class="feed-src">Der Standard · Außenpolitik</div>
+            </div>
+            <div class="feed-toggle">Lesen</div>
+          </div>
+          <div class="feed-reader">Ein ehemaliger FPÖ-Staatssekretär wurde zu einem Strategietreffen der AfD nach Berlin eingeladen. Thema: wie man von der Opposition in die Regierung kommt, nach österreichischem Vorbild.</div>
+        </div>
       </div>
-      <span class="tag">Naturwein</span>
-      <span class="tag">Saisonal</span>
-      <span class="tag">Bistro</span>
-      <div class="rest-name">Mast Weinbistro</div>
-      <div class="rest-addr">Porzellangasse 53, 1090 Wien &middot; <a href="https://mast.wine/" target="_blank" rel="noopener">mast.wine</a></div>
-      <div class="rest-body">Gleiche DNA wie Bruder. Knappe saisonale Karte, starke Naturweinliste mit Fokus auf &ouml;sterreichische Winzer, Bistro-Atmosph&auml;re, ambitionierte K&uuml;che. Logischer n&auml;chster Stopp, wenn du Bruder magst.</div>
+      <div class="pullq">Really need to see: der Peterlik-Freispruch und die ORF-Leaks. Beide Geschichten haben Folgewirkung.</div>
     </div>
 
-    <!-- Austria (in German, condensed, with reader toggles) -->
-    <div class="card col-6" id="austria">
-      <div class="card-head">
-        <div class="card-title"><span class="emoji">&#127462;&#127481;</span> &Ouml;sterreich &mdash; Top 5</div>
-        <span class="card-meta">Heute</span>
+    <!-- Markets -->
+    <div class="col-12 card" id="markets">
+      <h2>Markets · Stocks &amp; crypto</h2>
+      <div class="tickers">
+        <a class="ticker" href="https://www.coingecko.com/en/coins/bitcoin" target="_blank" rel="noopener"><div class="ticker-sym">BTC/USD</div><div class="ticker-px">$77,734</div><div class="ticker-ch dn">-1.7%</div></a>
+        <a class="ticker" href="https://finance.yahoo.com/quote/AAPL" target="_blank" rel="noopener"><div class="ticker-sym">AAPL</div><div class="ticker-px">$273.98</div><div class="ticker-ch up">+0.3%</div></a>
+        <a class="ticker" href="https://finance.yahoo.com/quote/MSFT" target="_blank" rel="noopener"><div class="ticker-sym">MSFT</div><div class="ticker-px">$418.65</div><div class="ticker-ch dn">-3.3%</div></a>
       </div>
-      <ul class="feed">
-        <li class="feed-item">
-          <button class="feed-toggle" onclick="togglePhil(this)">
-            <span class="feed-idx">1</span>
-            <span class="feed-body">
-              <span class="feed-title">OMV umgeht Diesel-Preisdeckel teilweise</span>
-              <span class="feed-sub">ORF &middot; Energie</span>
-            </span>
-            <span class="feed-caret">&#9654;</span>
-          </button>
-          <div class="feed-reader">
-            <p>Die OMV setzt den beschlossenen Preisdeckel beim Diesel nur teilweise um: statt der vorgesehenen 5 Cent pro Liter werden lediglich 2,8 Cent abgezogen. Die Bundesregierung kritisiert den Schritt scharf.</p>
-            <p>Branchenvertreter stellen sich hinter die OMV und warnen vor Lieferengp&auml;ssen sowie steigenden Preisen, sollte der Deckel zu strikt ausfallen. Damit k&uuml;ndigt sich ein politischer Konflikt rund um Preiseingriffe im Energiemarkt an.</p>
-            <h5>Warum es wichtig ist</h5>
-            <p>Der Fall setzt den Ton f&uuml;r weitere Preiseingriffe der Koalition im Sommer. Eine Eskalation h&auml;tte Folgen f&uuml;r Inflation und das Verh&auml;ltnis zwischen Wirtschaft und Regierung.</p>
-            <a class="orig" href="https://orf.at/" target="_blank" rel="noopener">Original bei ORF &rarr;</a>
+      <div class="grid" style="gap:16px">
+        <div class="col-6">
+          <div class="feed">
+            <div class="feed-item">
+              <div class="feed-head" onclick="togglePhil(this)">
+                <div class="feed-num">01</div>
+                <div style="flex:1"><div class="feed-title">Tech sell-off pulls S&amp;P and Nasdaq from record highs</div><div class="feed-src">CNBC</div></div>
+                <div class="feed-toggle">Read</div>
+              </div>
+              <div class="feed-reader">Stocks declined Thursday, giving back gains that took the S&amp;P 500 and Nasdaq to fresh records the day before. Disappointing reactions to corporate results soured the mood.</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-head" onclick="togglePhil(this)">
+                <div class="feed-num">02</div>
+                <div style="flex:1"><div class="feed-title">Tesla beats but shares fall on $25B capex surprise</div><div class="feed-src">Motley Fool</div></div>
+                <div class="feed-toggle">Read</div>
+              </div>
+              <div class="feed-reader">Tesla reversed early gains to trade 3% lower after CEO Musk projected $25 billion in 2026 capex for the AI and robotics pivot. Revenue beat expectations but the spending plan spooked investors.</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-head" onclick="togglePhil(this)">
+                <div class="feed-num">03</div>
+                <div style="flex:1"><div class="feed-title">IBM and ServiceNow drag indices, down 7% and 13%</div><div class="feed-src">Motley Fool</div></div>
+                <div class="feed-toggle">Read</div>
+              </div>
+              <div class="feed-reader">Enterprise software giants slid hard as investors question whether current profit growth justifies premium valuations. The sell-off weighed on the broader tech sector.</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-head" onclick="togglePhil(this)">
+                <div class="feed-num">04</div>
+                <div style="flex:1"><div class="feed-title">Brent crude surges above $103 on Hormuz blockade</div><div class="feed-src">Reuters</div></div>
+                <div class="feed-toggle">Read</div>
+              </div>
+              <div class="feed-reader">A complete naval blockade of the Strait of Hormuz pushed Brent back above $103 per barrel, fueling stagflation fears ahead of April's manufacturing data.</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-head" onclick="togglePhil(this)">
+                <div class="feed-num">05</div>
+                <div style="flex:1"><div class="feed-title">Bitcoin slips to $77.7k as risk appetite cools</div><div class="feed-src">CoinDesk</div></div>
+                <div class="feed-toggle">Read</div>
+              </div>
+              <div class="feed-reader">BTC dropped 1.7% as the broader tech sell-off spilled into crypto. Analysts note the $75k support level remains key for the near-term outlook.</div>
+            </div>
           </div>
-        </li>
-
-        <li class="feed-item">
-          <button class="feed-toggle" onclick="togglePhil(this)">
-            <span class="feed-idx">2</span>
-            <span class="feed-body">
-              <span class="feed-title">ORF: Taskforce nach R&uuml;cktritt des Generaldirektors</span>
-              <span class="feed-sub">derStandard &middot; Medien</span>
-            </span>
-            <span class="feed-caret">&#9654;</span>
-          </button>
-          <div class="feed-reader">
-            <p>Nach dem &uuml;berraschenden R&uuml;cktritt des ORF-Generaldirektors wurde eine interne Taskforce eingerichtet, die sich mit der Unternehmenskultur und dem Umgang mit Konflikten am K&uuml;niglberg befassen soll.</p>
-            <p>Der Schritt kommt nach Wochen interner Unruhe und soll Stabilit&auml;t vor der Bestellung einer neuen F&uuml;hrung bringen.</p>
-            <a class="orig" href="https://www.derstandard.at/" target="_blank" rel="noopener">Original bei derStandard &rarr;</a>
+        </div>
+        <div class="col-6">
+          <div class="watch">
+            <div>
+              <h3 class="bull">Bullish watchlist</h3>
+              <ul>
+                <li class="bull"><a href="https://finance.yahoo.com/quote/NVDA" target="_blank" rel="noopener"><span class="wsym">NVDA</span><span class="wnote">GTC demos could re-ignite AI capex trade</span></a></li>
+                <li class="bull"><a href="https://finance.yahoo.com/quote/TSM" target="_blank" rel="noopener"><span class="wsym">TSM</span><span class="wnote">High-NA ramp + pricing</span></a></li>
+                <li class="bull"><a href="https://finance.yahoo.com/quote/META" target="_blank" rel="noopener"><span class="wsym">META</span><span class="wnote">AI monetization on Reels</span></a></li>
+                <li class="bull"><a href="https://finance.yahoo.com/quote/ASML" target="_blank" rel="noopener"><span class="wsym">ASML</span><span class="wnote">Order book inflection</span></a></li>
+                <li class="bull"><a href="https://finance.yahoo.com/quote/NVO" target="_blank" rel="noopener"><span class="wsym">NOVO</span><span class="wnote">GLP-1 supply easing</span></a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="bear">Bearish watch-outs</h3>
+              <ul>
+                <li class="bear"><a href="https://finance.yahoo.com/quote/TSLA" target="_blank" rel="noopener"><span class="wsym">TSLA</span><span class="wnote">Margin pressure, delivery miss risk</span></a></li>
+                <li class="bear"><a href="https://finance.yahoo.com/quote/BA" target="_blank" rel="noopener"><span class="wsym">BA</span><span class="wnote">Regulatory drag on 737 ramp</span></a></li>
+                <li class="bear"><a href="https://finance.yahoo.com/quote/XOM" target="_blank" rel="noopener"><span class="wsym">XOM</span><span class="wnote">Brent softening, demand worries</span></a></li>
+                <li class="bear"><a href="https://finance.yahoo.com/quote/NKE" target="_blank" rel="noopener"><span class="wsym">NKE</span><span class="wnote">China weakness persists</span></a></li>
+                <li class="bear"><a href="https://finance.yahoo.com/quote/DIS" target="_blank" rel="noopener"><span class="wsym">DIS</span><span class="wnote">Parks slowdown signals</span></a></li>
+              </ul>
+            </div>
           </div>
-        </li>
-
-        <li class="feed-item">
-          <button class="feed-toggle" onclick="togglePhil(this)">
-            <span class="feed-idx">3</span>
-            <span class="feed-body">
-              <span class="feed-title">Koralmbahn: F&uuml;nf Monate im Betrieb</span>
-              <span class="feed-sub">ORF Steiermark &middot; Infrastruktur</span>
-            </span>
-            <span class="feed-caret">&#9654;</span>
-          </button>
-          <div class="feed-reader">
-            <p>F&uuml;nf Monate nach Inbetriebnahme zeigt sich in Gro&szlig; St. Florian langsam wachsendes Interesse an der neuen Weststeiermark-Station. Das Potenzial rund um den Bahnhof ist aber laut Gemeinde noch lange nicht ausgesch&ouml;pft.</p>
-            <p>Positiv sind die Pendlerzahlen, w&auml;hrend die wirtschaftliche Entwicklung im direkten Umfeld erst anl&auml;uft.</p>
-            <a class="orig" href="https://steiermark.orf.at/" target="_blank" rel="noopener">Original bei ORF Steiermark &rarr;</a>
-          </div>
-        </li>
-
-        <li class="feed-item">
-          <button class="feed-toggle" onclick="togglePhil(this)">
-            <span class="feed-idx">4</span>
-            <span class="feed-body">
-              <span class="feed-title">E-Scooter: Jeder Dritte zu schnell unterwegs</span>
-              <span class="feed-sub">Heute &middot; Verkehr</span>
-            </span>
-            <span class="feed-caret">&#9654;</span>
-          </button>
-          <div class="feed-reader">
-            <p>Bei einer wienweiten Schwerpunktaktion der Polizei wurde festgestellt, dass rund ein Drittel der kontrollierten E-Scooter zu schnell unterwegs war. Ein 16-J&auml;hriger erreichte dabei 75 km/h.</p>
-            <p>Die Stadt diskutiert nun &uuml;ber strengere Regeln und zus&auml;tzliche Kontrollen.</p>
-            <a class="orig" href="https://www.heute.at/" target="_blank" rel="noopener">Original bei Heute &rarr;</a>
-          </div>
-        </li>
-
-        <li class="feed-item">
-          <button class="feed-toggle" onclick="togglePhil(this)">
-            <span class="feed-idx">5</span>
-            <span class="feed-body">
-              <span class="feed-title">&Ouml;BB: Gratisfahrten f&uuml;r einkommensschwache Senior:innen</span>
-              <span class="feed-sub">oe24 &middot; Soziales</span>
-            </span>
-            <span class="feed-caret">&#9654;</span>
-          </button>
-          <div class="feed-reader">
-            <p>Ab heute k&ouml;nnen rund 100.000 einkommensschwache Pensionist:innen zwei Gratisfahrten mit der &Ouml;BB innerhalb &Ouml;sterreichs in Anspruch nehmen.</p>
-            <p>Das Angebot ist Teil eines Sozialpakets des Bundes und richtet sich an Personen unter bestimmten Einkommensgrenzen.</p>
-            <a class="orig" href="https://www.oe24.at/" target="_blank" rel="noopener">Original bei oe24 &rarr;</a>
-          </div>
-        </li>
-      </ul>
-      <div class="must"><span class="must-label">Must see</span>Der OMV-Streit &uuml;ber den Preisdeckel zeigt, wie hart die Koalition beim Thema Preiseingriffe werden will.</div>
+        </div>
+      </div>
+      <div class="pullq">Really need to see: Tesla's $25B capex number and the Hormuz blockade. Both change the macro picture fast.</div>
     </div>
 
     <!-- AI & Tech -->
-    <div class="card col-6" id="ai">
-      <div class="card-head">
-        <div class="card-title"><span class="emoji">&#129302;</span> AI &amp; Tech</div>
-        <span class="card-meta">What&rsquo;s new</span>
+    <div class="col-12 card" id="ai">
+      <h2>AI &amp; Tech digest</h2>
+      <div class="feed">
+        <div class="feed-item">
+          <div class="feed-head" onclick="togglePhil(this)">
+            <div class="feed-num">01</div>
+            <div style="flex:1"><div class="feed-title">Google launches TPU 8t and TPU 8i: 3x faster AI training</div><div class="feed-src">TechCrunch</div></div>
+            <div class="feed-toggle">Read</div>
+          </div>
+          <div class="feed-reader">Google Cloud announced its 8th-gen TPUs, split into training (8t) and inference (8i) variants. The company claims up to 3x faster model training and 80% better performance per dollar vs previous gen.</div>
+        </div>
+        <div class="feed-item">
+          <div class="feed-head" onclick="togglePhil(this)">
+            <div class="feed-num">02</div>
+            <div style="flex:1"><div class="feed-title">Google deepens Thinking Machines Lab deal worth billions</div><div class="feed-src">TechCrunch</div></div>
+            <div class="feed-toggle">Read</div>
+          </div>
+          <div class="feed-reader">Mira Murati's Thinking Machines Lab signed a multibillion-dollar Google Cloud deal for AI infrastructure powered by Nvidia's GB300 chips. The partnership signals growing competition in the foundational AI layer.</div>
+        </div>
+        <div class="feed-item">
+          <div class="feed-head" onclick="togglePhil(this)">
+            <div class="feed-num">03</div>
+            <div style="flex:1"><div class="feed-title">Tesla's $25B AI and robotics capex plan rattles investors</div><div class="feed-src">Motley Fool</div></div>
+            <div class="feed-toggle">Read</div>
+          </div>
+          <div class="feed-reader">Musk's spending plan includes in-house AI chips, robot production, and data center buildout. Revenue beat, but the capex number drew comparisons to Meta's 2023 "year of efficiency" pivot in reverse.</div>
+        </div>
+        <div class="feed-item">
+          <div class="feed-head" onclick="togglePhil(this)">
+            <div class="feed-num">04</div>
+            <div style="flex:1"><div class="feed-title">Toyota unveils AI Vision Engine at Woven City</div><div class="feed-src">Toyota Global</div></div>
+            <div class="feed-toggle">Read</div>
+          </div>
+          <div class="feed-reader">Toyota and Woven by Toyota introduced a Vision Language Model and new AI technologies for applications at Woven City. The accelerator program final pitch is today.</div>
+        </div>
+        <div class="feed-item">
+          <div class="feed-head" onclick="togglePhil(this)">
+            <div class="feed-num">05</div>
+            <div style="flex:1"><div class="feed-title">MIT: 10 things that matter in AI right now</div><div class="feed-src">MIT Technology Review</div></div>
+            <div class="feed-toggle">Read</div>
+          </div>
+          <div class="feed-reader">MIT's annual roundup highlights agent marketplaces, on-device inference, and the growing gap between frontier capabilities and actual enterprise deployment as the defining dynamics of 2026.</div>
+        </div>
       </div>
-      <ul class="feed">
-        <li class="feed-item">
-          <button class="feed-toggle" onclick="togglePhil(this)">
-            <span class="feed-idx">&#8226;</span>
-            <span class="feed-body">
-              <span class="feed-title">OpenAI launches GPT-5.4-Cyber</span>
-              <span class="feed-sub">Startup News &middot; Security</span>
-            </span>
-            <span class="feed-caret">&#9654;</span>
-          </button>
-          <div class="feed-reader">
-            <p>OpenAI released GPT-5.4-Cyber, a &ldquo;cyber-permissive&rdquo; model aimed at defenders. It is the first piece of a broader cybersecurity strategy aimed at enterprise security teams and managed detection providers.</p>
-            <p>Key signal: permissive offensive-knowledge tuning for legitimate defenders is moving from research labs into a commercial product line.</p>
-            <a class="orig" href="https://startupnews.fyi/2026/04/15/in-the-wake-of-anthropics-mythos-openai-has-a-new-cybersecurity-model-and-strategy/" target="_blank" rel="noopener">Open original &rarr;</a>
-          </div>
-        </li>
-        <li class="feed-item">
-          <button class="feed-toggle" onclick="togglePhil(this)">
-            <span class="feed-idx">&#8226;</span>
-            <span class="feed-body">
-              <span class="feed-title">Anthropic model beats its own alignment researchers</span>
-              <span class="feed-sub">The Neuron Daily &middot; Research</span>
-            </span>
-            <span class="feed-caret">&#9654;</span>
-          </button>
-          <div class="feed-reader">
-            <p>Anthropic reports that its latest model outperformed its own human alignment researchers on a set of internal evaluations. The result points to automated alignment research becoming a more credible lever for frontier labs.</p>
-            <a class="orig" href="https://www.theneurondaily.com/p/anthropic-s-ai-beat-anthropic-s-own-researchers" target="_blank" rel="noopener">Open original &rarr;</a>
-          </div>
-        </li>
-        <li class="feed-item">
-          <button class="feed-toggle" onclick="togglePhil(this)">
-            <span class="feed-idx">&#8226;</span>
-            <span class="feed-body">
-              <span class="feed-title">Claude Mythos stays private</span>
-              <span class="feed-sub">Anthropic &middot; Policy</span>
-            </span>
-            <span class="feed-caret">&#9654;</span>
-          </button>
-          <div class="feed-reader">
-            <p>Anthropic keeps Claude Mythos Preview limited to private release for now, citing misuse risk if capabilities leaked to bad actors. Public rollout deferred until additional safeguards are in place.</p>
-            <a class="orig" href="https://www.anthropic.com/news" target="_blank" rel="noopener">Open original &rarr;</a>
-          </div>
-        </li>
-        <li class="feed-item">
-          <button class="feed-toggle" onclick="togglePhil(this)">
-            <span class="feed-idx">&#8226;</span>
-            <span class="feed-body">
-              <span class="feed-title">Frontier Model Forum: cooperation vs. distillation</span>
-              <span class="feed-sub">Japan Times &middot; Geopolitics</span>
-            </span>
-            <span class="feed-caret">&#9654;</span>
-          </button>
-          <div class="feed-reader">
-            <p>OpenAI, Anthropic and Google are sharing signals through the Frontier Model Forum to detect Chinese actors extracting capabilities via adversarial distillation.</p>
-            <p>This is the first formal collaboration pattern between the three labs on an explicitly geopolitical threat surface.</p>
-            <a class="orig" href="https://www.japantimes.co.jp/business/2026/04/07/tech/openai-anthropic-google-china-copy/" target="_blank" rel="noopener">Open original &rarr;</a>
-          </div>
-        </li>
-        <li class="feed-item">
-          <button class="feed-toggle" onclick="togglePhil(this)">
-            <span class="feed-idx">&#8226;</span>
-            <span class="feed-body">
-              <span class="feed-title">Revenue benchmarks</span>
-              <span class="feed-sub">llm-stats &middot; Business</span>
-            </span>
-            <span class="feed-caret">&#9654;</span>
-          </button>
-          <div class="feed-reader">
-            <p>OpenAI has surpassed $25B annualized revenue and is reportedly taking early steps toward a public listing. Anthropic is approaching $19B ARR.</p>
-            <a class="orig" href="https://llm-stats.com/ai-news" target="_blank" rel="noopener">Open original &rarr;</a>
-          </div>
-        </li>
-      </ul>
-      <div class="must"><span class="must-label">Must see</span>GPT-5.4-Cyber &mdash; defender-focused foundation models are the first real wedge into the security stack.</div>
+      <div class="pullq">Really need to see: Google's TPU 8 chips and the Thinking Machines Lab deal. The inference hardware race just heated up.</div>
     </div>
 
-    <!-- Combined Markets + Watchlist + Bull/Bear -->
-    <div class="card col-12" id="markets">
-      <div class="card-head">
-        <div class="card-title"><span class="emoji">&#128200;</span> Markets &amp; Watchlist</div>
-        <span class="card-meta">Live quotes &middot; Apr 15, 2026</span>
+    <!-- Events -->
+    <div class="col-6 card" id="events">
+      <h2>Vienna events · next 7 days</h2>
+      <div class="events">
+        <a class="event" href="https://www.eishockey.at/" target="_blank" rel="noopener">
+          <div class="cal"><div class="cal-m">Apr</div><div class="cal-d">23</div><div class="cal-dow">Thu</div></div>
+          <div class="ev-body"><div class="ev-title"><span class="ev-cat">Sport</span>Eishockey: Österreich vs Tschechien</div><div class="ev-meta">Wien · 19:00</div></div>
+        </a>
+        <a class="event" href="https://www.ottakringerbrauerei.at/" target="_blank" rel="noopener">
+          <div class="cal"><div class="cal-m">Apr</div><div class="cal-d">23</div><div class="cal-dow">Thu</div></div>
+          <div class="ev-body"><div class="ev-title"><span class="ev-cat">Concert</span>ok.danke.tschüss live</div><div class="ev-meta">Ottakringer Brauerei · 19:30</div></div>
+        </a>
+        <a class="event" href="https://rhiz.wien/" target="_blank" rel="noopener">
+          <div class="cal"><div class="cal-m">Apr</div><div class="cal-d">24</div><div class="cal-dow">Fri</div></div>
+          <div class="ev-body"><div class="ev-title"><span class="ev-cat">Concert</span>Pete McCredie: Lovers On The Road Tour</div><div class="ev-meta">Rhiz · 21:00</div></div>
+        </a>
+        <a class="event" href="https://www.arena.wien/" target="_blank" rel="noopener">
+          <div class="cal"><div class="cal-m">Apr</div><div class="cal-d">25</div><div class="cal-dow">Sat</div></div>
+          <div class="ev-body"><div class="ev-title"><span class="ev-cat">Concert</span>Tinariwen: The Hoggar Tour</div><div class="ev-meta">Arena Wien · 20:00</div></div>
+        </a>
+        <a class="event" href="https://www.gasometer.at/" target="_blank" rel="noopener">
+          <div class="cal"><div class="cal-m">Apr</div><div class="cal-d">25</div><div class="cal-dow">Sat</div></div>
+          <div class="ev-body"><div class="ev-title"><span class="ev-cat">Concert</span>Genetikk</div><div class="ev-meta">Raiffeisen Halle im Gasometer · 20:00</div></div>
+        </a>
+        <a class="event" href="https://www.wiener-staatsoper.at/en/calendar/2026/april/" target="_blank" rel="noopener">
+          <div class="cal"><div class="cal-m">Apr</div><div class="cal-d">26</div><div class="cal-dow">Sun</div></div>
+          <div class="ev-body"><div class="ev-title"><span class="ev-cat">Opera</span>Wiener Staatsoper: Matinee</div><div class="ev-meta">Wiener Staatsoper · 11:00</div></div>
+        </a>
+        <a class="event" href="https://www.gasometer.at/" target="_blank" rel="noopener">
+          <div class="cal"><div class="cal-m">Apr</div><div class="cal-d">29</div><div class="cal-dow">Wed</div></div>
+          <div class="ev-body"><div class="ev-title"><span class="ev-cat">Concert</span>Christopher Cross</div><div class="ev-meta">Raiffeisen Halle im Gasometer · 20:00</div></div>
+        </a>
       </div>
-
-      <div class="tickers">
-        <div class="ticker">
-          <div class="ticker-sym">BTC</div>
-          <div class="ticker-name">Bitcoin</div>
-          <div class="ticker-price">$73,830</div>
-          <div class="ticker-chg down">&minus;0.47% 24h</div>
-        </div>
-        <div class="ticker">
-          <div class="ticker-sym">AAPL</div>
-          <div class="ticker-name">Apple Inc.</div>
-          <div class="ticker-price">$241.18</div>
-          <div class="ticker-chg up">+0.62%</div>
-        </div>
-        <div class="ticker">
-          <div class="ticker-sym">MSFT</div>
-          <div class="ticker-name">Microsoft</div>
-          <div class="ticker-price">$394.40</div>
-          <div class="ticker-chg up">+2.00%</div>
-        </div>
-      </div>
-
-      <div class="bb-grid">
-        <div class="bb-col bull">
-          <h5>&#9650; Top 5 bullish watch-outs</h5>
-          <ul class="bb-list">
-            <li class="bull"><span class="bb-ticker">GOOGL</span><span class="bb-note">Citi raises Q1 estimates, rosy earnings expected.</span></li>
-            <li class="bull"><span class="bb-ticker">ASML</span><span class="bb-note">EUV orders surging on AI hyperscaler capex.</span></li>
-            <li class="bull"><span class="bb-ticker">MSFT</span><span class="bb-note">Azure AI workloads anchoring productivity wave.</span></li>
-            <li class="bull"><span class="bb-ticker">EU/CN</span><span class="bb-note">Geographic diversification paying off vs. USD weakness.</span></li>
-            <li class="bull"><span class="bb-ticker">QBTS/IONQ</span><span class="bb-note">Quantum names breaking out, +10-14% today.</span></li>
-          </ul>
-        </div>
-        <div class="bb-col bear">
-          <h5>&#9660; Top 5 bearish watch-outs</h5>
-          <ul class="bb-list">
-            <li class="bear"><span class="bb-ticker">OIL</span><span class="bb-note">JPM sees $58 avg in 2026, down from $68.</span></li>
-            <li class="bear"><span class="bb-ticker">MAG7</span><span class="bb-note">Widening divergences, elevated margin debt.</span></li>
-            <li class="bear"><span class="bb-ticker">USD</span><span class="bb-note">Depreciation trend continues; Fed independence at risk.</span></li>
-            <li class="bear"><span class="bb-ticker">TSLA</span><span class="bb-note">EV demand, robo-taxi progress weighing on sentiment.</span></li>
-            <li class="bear"><span class="bb-ticker">BANKS</span><span class="bb-note">Powell succession risk = front-end rate volatility May 15.</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <ul class="feed" style="margin-top:14px; border-top: 1px solid var(--line); padding-top: 6px;">
-        <li class="feed-item">
-          <button class="feed-toggle" onclick="togglePhil(this)">
-            <span class="feed-idx">1</span>
-            <span class="feed-body">
-              <span class="feed-title">S&amp;P 500 creeps toward 7,002 record</span>
-              <span class="feed-sub">TheStreet &middot; Equities</span>
-            </span>
-            <span class="feed-caret">&#9654;</span>
-          </button>
-          <div class="feed-reader">
-            <p>The S&amp;P 500 is approaching its January all-time high of 7,002.28 as oil climbs and earnings season delivers. Breadth remains narrow, carried by AI-exposed large caps.</p>
-            <a class="orig" href="https://www.thestreet.com/latest-news/stock-market-today-apr-15-2026-futures-flat-sp-500-close-to-all-time-high" target="_blank" rel="noopener">Open original &rarr;</a>
-          </div>
-        </li>
-        <li class="feed-item">
-          <button class="feed-toggle" onclick="togglePhil(this)">
-            <span class="feed-idx">2</span>
-            <span class="feed-body">
-              <span class="feed-title">Bank earnings beat &mdash; MS, BAC</span>
-              <span class="feed-sub">CNBC &middot; Earnings</span>
-            </span>
-            <span class="feed-caret">&#9654;</span>
-          </button>
-          <div class="feed-reader">
-            <p>Morgan Stanley posted EPS of $3.43 vs $3.02 expected; revenue $20.6B, +16% YoY. Bank of America EPS $1.11 vs $1.01 est.; revenue $30.3B, +7% YoY. Trading desks strong at MS.</p>
-            <a class="orig" href="https://www.cnbc.com/" target="_blank" rel="noopener">Open original &rarr;</a>
-          </div>
-        </li>
-        <li class="feed-item">
-          <button class="feed-toggle" onclick="togglePhil(this)">
-            <span class="feed-idx">3</span>
-            <span class="feed-body">
-              <span class="feed-title">Trump vs Powell &mdash; May 15 inflection</span>
-              <span class="feed-sub">Reuters &middot; Macro</span>
-            </span>
-            <span class="feed-caret">&#9654;</span>
-          </button>
-          <div class="feed-reader">
-            <p>Trump says he will fire Fed Chair Powell if he does not step aside when his term expires May 15. Kevin Warsh floated as replacement. Front-end rates and dollar exposed if announcement comes earlier.</p>
-            <a class="orig" href="https://www.reuters.com/" target="_blank" rel="noopener">Open original &rarr;</a>
-          </div>
-        </li>
-        <li class="feed-item">
-          <button class="feed-toggle" onclick="togglePhil(this)">
-            <span class="feed-idx">4</span>
-            <span class="feed-body">
-              <span class="feed-title">ASML carries the AI trade</span>
-              <span class="feed-sub">Yahoo Finance &middot; Semis</span>
-            </span>
-            <span class="feed-caret">&#9654;</span>
-          </button>
-          <div class="feed-reader">
-            <p>ASML reported strong quarter with order book driven by AI demand. Lithography backlog continues to underpin the AI hyperscaler capex narrative.</p>
-            <a class="orig" href="https://finance.yahoo.com/quote/ASML" target="_blank" rel="noopener">Open original &rarr;</a>
-          </div>
-        </li>
-        <li class="feed-item">
-          <button class="feed-toggle" onclick="togglePhil(this)">
-            <span class="feed-idx">5</span>
-            <span class="feed-body">
-              <span class="feed-title">Bitcoin holds near $74k amid ETF flows</span>
-              <span class="feed-sub">Yahoo Finance &middot; Crypto</span>
-            </span>
-            <span class="feed-caret">&#9654;</span>
-          </button>
-          <div class="feed-reader">
-            <p>BTC trades around $73,830 on steady ETF demand despite Middle East tensions. Intraday range $73.8k-$74.2k. Ethereum holding; volatility compressed ahead of Powell news.</p>
-            <a class="orig" href="https://finance.yahoo.com/personal-finance/investing/article/bitcoin-and-ethereum-price-today-wednesday-april-15-2026-prices-hold-amid-geopolitical-tensions-and-etf-demand-112532730.html" target="_blank" rel="noopener">Open original &rarr;</a>
-          </div>
-        </li>
-      </ul>
-
-      <div class="must"><span class="must-label">Must see</span>Powell succession risk: if Warsh is named before May 15, front-end rates and the dollar move fast. Bullish tilt stays on AI/semis, bearish on oil &amp; USD.</div>
+      <div class="pullq">Really need to see: Eishockey tonight if you're free. Tinariwen Saturday is a rare treat.</div>
     </div>
 
-    <!-- Vienna events (calendar-style dates) -->
-    <div class="card col-6" id="vienna">
-      <div class="card-head">
-        <div class="card-title"><span class="emoji">&#127914;</span> Vienna &mdash; Next 7 days</div>
-        <span class="card-meta">Sport &middot; Culture &middot; Concerts</span>
+    <!-- Good news -->
+    <div class="col-6 card good-card" id="good">
+      <h2>Good news</h2>
+      <div class="good-item">
+        <div class="good-title">School janitor accepted into Yale Medical School residency</div>
+        <div class="good-src">TODAY · viral on X</div>
+        <div class="good-body">Shay Taylor spent 10 years cleaning Yale New Haven Hospital as a janitor. Now she's returning to the same hospital as a doctor after being accepted into Yale's residency program.</div>
       </div>
-      <ul class="events">
-
-        <li class="event">
-          <div class="cal">
-            <div class="cal-m">Apr</div>
-            <div class="cal-d">15</div>
-            <div class="cal-dow">Wed</div>
-          </div>
-          <div class="event-body">
-            <div class="event-title"><span class="event-cat cat-music">Concert</span><a href="https://www.songkick.com/metro-areas/26771-austria-vienna" target="_blank" rel="noopener">The Notwist &middot; Arena Wien</a></div>
-            <div class="event-meta">20:00 &middot; Arena Wien</div>
-          </div>
-        </li>
-
-        <li class="event">
-          <div class="cal">
-            <div class="cal-m">Apr</div>
-            <div class="cal-d">15</div>
-            <div class="cal-dow">Wed</div>
-          </div>
-          <div class="event-body">
-            <div class="event-title"><span class="event-cat cat-sport">Sport</span>HC Fivers vs UHK Krems</div>
-            <div class="event-meta">19:30 &middot; HLA Meisterliga</div>
-          </div>
-        </li>
-
-        <li class="event">
-          <div class="cal">
-            <div class="cal-m">Apr</div>
-            <div class="cal-d">16</div>
-            <div class="cal-dow">Thu</div>
-          </div>
-          <div class="event-body">
-            <div class="event-title"><span class="event-cat cat-culture">Culture</span><a href="https://www.visitingvienna.com/entertainment/april/" target="_blank" rel="noopener">Jewish Film Festival Vienna</a></div>
-            <div class="event-meta">16 &ndash; 19 Apr &middot; various venues</div>
-          </div>
-        </li>
-
-        <li class="event">
-          <div class="cal">
-            <div class="cal-m">Apr</div>
-            <div class="cal-d">17</div>
-            <div class="cal-dow">Fri</div>
-          </div>
-          <div class="event-body">
-            <div class="event-title"><span class="event-cat cat-culture">Culture</span><a href="https://www.wiener-staatsoper.at/en/calendar/2026/april/" target="_blank" rel="noopener">Philharmoniker Chamber Series</a></div>
-            <div class="event-meta">Gustav Mahler Hall, Staatsoper</div>
-          </div>
-        </li>
-
-        <li class="event">
-          <div class="cal">
-            <div class="cal-m">Apr</div>
-            <div class="cal-d">19</div>
-            <div class="cal-dow">Sun</div>
-          </div>
-          <div class="event-body">
-            <div class="event-title"><span class="event-cat cat-sport">Sport</span><a href="https://www.vienna-marathon.com/" target="_blank" rel="noopener">Vienna City Marathon</a></div>
-            <div class="event-meta">Start 09:00 &middot; Prater</div>
-          </div>
-        </li>
-
-        <li class="event">
-          <div class="cal">
-            <div class="cal-m">Apr</div>
-            <div class="cal-d">22</div>
-            <div class="cal-dow">Wed</div>
-          </div>
-          <div class="event-body">
-            <div class="event-title"><span class="event-cat cat-culture">Culture</span>Vienna Meets Prague</div>
-            <div class="event-meta">22 &ndash; 25 Apr &middot; multiple venues</div>
-          </div>
-        </li>
-
-        <li class="event">
-          <div class="cal">
-            <div class="cal-m">Apr</div>
-            <div class="cal-d">25</div>
-            <div class="cal-dow">Sat</div>
-          </div>
-          <div class="event-body">
-            <div class="event-title"><span class="event-cat cat-culture">Culture</span>Fantasy Con Vienna</div>
-            <div class="event-meta">25 &ndash; 26 Apr &middot; artist alley, readings</div>
-          </div>
-        </li>
-
-      </ul>
-      <div class="must"><span class="must-label">Must see</span>Block Sunday for the marathon. The Notwist tonight is the standout concert.</div>
+      <div class="good-item">
+        <div class="good-title">Students crown principal as prom king after he shielded them</div>
+        <div class="good-src">Good News Network · r/MadeMeSmile</div>
+        <div class="good-body">Students at Pauls Valley High School in Oklahoma crowned their principal Kirk Moore as prom king days after he risked his life to protect them during an incident.</div>
+      </div>
+      <div class="good-item">
+        <div class="good-title">Utility worker saves toddler running on busy Phoenix street</div>
+        <div class="good-src">ABC News · viral on Reddit</div>
+        <div class="good-body">A utility worker spotted a toddler running down a busy downtown Phoenix street and scooped the child to safety. The heart-stopping moment was caught on camera.</div>
+      </div>
+      <div class="good-item">
+        <div class="good-title">Missing hiker found alive after four days in Arizona</div>
+        <div class="good-src">Good News Network</div>
+        <div class="good-body">Mark Young was found alive after going missing for four days in the Arizona wilderness. Search teams and volunteers located him in good condition.</div>
+      </div>
+      <div class="good-item">
+        <div class="good-title">Four former US presidents sit down together for rare interview</div>
+        <div class="good-src">TODAY · shared widely on X</div>
+        <div class="good-body">Clinton, Obama, Biden, and Bush sat down together for a joint interview with Jenna Bush Hager, focusing on common ground and the responsibilities of the office.</div>
+      </div>
+      <div class="pullq">Really need to see: Shay Taylor's story. Ten years cleaning the hospital, now she's a doctor in the same building.</div>
     </div>
 
     <!-- Google Trends -->
-    <div class="card col-6" id="trends">
-      <div class="card-head">
-        <div class="card-title"><span class="emoji">&#128200;</span> Google Trends &mdash; International</div>
-        <span class="card-meta">Trending now &middot; worldwide</span>
+    <div class="col-6 card" id="trends">
+      <h2>Google Trends — Top 10 <span class="h-actions"><a href="https://trends.google.com/trends/" target="_blank" rel="noopener">trends.google →</a></span></h2>
+      <div class="tabs">
+        <div class="tab active" data-tab="intl" onclick="philTab(this)">International</div>
+        <div class="tab" data-tab="us" onclick="philTab(this)">US</div>
+        <div class="tab" data-tab="de" onclick="philTab(this)">Germany</div>
+        <div class="tab" data-tab="at" onclick="philTab(this)">Austria</div>
       </div>
-      <ul class="trends">
-        <li class="trend"><span class="trend-rank">1</span><span class="trend-term">Coachella 2026</span><span class="trend-delta">+2400%</span></li>
-        <li class="trend"><span class="trend-rank">2</span><span class="trend-term">Katseye</span><span class="trend-delta">+900%</span></li>
-        <li class="trend"><span class="trend-rank">3</span><span class="trend-term">BINI</span><span class="trend-delta">+750%</span></li>
-        <li class="trend"><span class="trend-rank">4</span><span class="trend-term">GPT-5.4-Cyber</span><span class="trend-delta">Breakout</span></li>
-        <li class="trend"><span class="trend-rank">5</span><span class="trend-term">Powell replacement</span><span class="trend-delta">+420%</span></li>
-        <li class="trend"><span class="trend-rank">6</span><span class="trend-term">Vienna Marathon</span><span class="trend-delta">+180%</span></li>
-        <li class="trend"><span class="trend-rank">7</span><span class="trend-term">Bitcoin price today</span><span class="trend-delta">+140%</span></li>
-        <li class="trend"><span class="trend-rank">8</span><span class="trend-term">ASML earnings</span><span class="trend-delta">+110%</span></li>
-        <li class="trend"><span class="trend-rank">9</span><span class="trend-term">Morgan Stanley Q1</span><span class="trend-delta">+95%</span></li>
-        <li class="trend"><span class="trend-rank">10</span><span class="trend-term">Iran ceasefire</span><span class="trend-delta">+80%</span></li>
+      <ul class="trends active" data-pane="intl">
+        <li><span class="rank">01</span><a href="https://trends.google.com/trends/explore?q=Tesla%20capex" target="_blank" rel="noopener">Tesla capex $25B</a></li>
+        <li><span class="rank">02</span><a href="https://trends.google.com/trends/explore?q=Google%20TPU%208" target="_blank" rel="noopener">Google TPU 8</a></li>
+        <li><span class="rank">03</span><a href="https://trends.google.com/trends/explore?q=Strait%20of%20Hormuz" target="_blank" rel="noopener">Strait of Hormuz blockade</a></li>
+        <li><span class="rank">04</span><a href="https://trends.google.com/trends/explore?q=ServiceNow%20stock" target="_blank" rel="noopener">ServiceNow stock</a></li>
+        <li><span class="rank">05</span><a href="https://trends.google.com/trends/explore?q=Champions%20League" target="_blank" rel="noopener">Champions League</a></li>
+        <li><span class="rank">06</span><a href="https://trends.google.com/trends/explore?q=Thinking%20Machines%20Lab" target="_blank" rel="noopener">Thinking Machines Lab</a></li>
+        <li><span class="rank">07</span><a href="https://trends.google.com/trends/explore?q=NBA%20playoffs" target="_blank" rel="noopener">NBA playoffs</a></li>
+        <li><span class="rank">08</span><a href="https://trends.google.com/trends/explore?q=Brent%20crude" target="_blank" rel="noopener">Brent crude $103</a></li>
+        <li><span class="rank">09</span><a href="https://trends.google.com/trends/explore?q=Eurovision%202026" target="_blank" rel="noopener">Eurovision 2026</a></li>
+        <li><span class="rank">10</span><a href="https://trends.google.com/trends/explore?q=IBM%20earnings" target="_blank" rel="noopener">IBM earnings</a></li>
       </ul>
-      <div class="must" style="margin-top:12px;"><span class="must-label">Must see</span>Coachella and Powell succession are the two spikes crossing demographic bubbles today.</div>
+      <ul class="trends" data-pane="us">
+        <li><span class="rank">01</span><a href="https://trends.google.com/trends/explore?geo=US&q=Masters%20leaderboard" target="_blank" rel="noopener">Masters leaderboard</a></li>
+        <li><span class="rank">02</span><a href="https://trends.google.com/trends/explore?geo=US&q=Lakers" target="_blank" rel="noopener">Lakers</a></li>
+        <li><span class="rank">03</span><a href="https://trends.google.com/trends/explore?geo=US&q=Tax%20day" target="_blank" rel="noopener">Tax day</a></li>
+        <li><span class="rank">04</span><a href="https://trends.google.com/trends/explore?geo=US&q=Boston%20Marathon" target="_blank" rel="noopener">Boston Marathon</a></li>
+        <li><span class="rank">05</span><a href="https://trends.google.com/trends/explore?geo=US&q=SNL" target="_blank" rel="noopener">SNL host</a></li>
+        <li><span class="rank">06</span><a href="https://trends.google.com/trends/explore?geo=US&q=Tesla%20earnings" target="_blank" rel="noopener">Tesla earnings</a></li>
+        <li><span class="rank">07</span><a href="https://trends.google.com/trends/explore?geo=US&q=Coachella%20weekend%202" target="_blank" rel="noopener">Coachella weekend 2</a></li>
+        <li><span class="rank">08</span><a href="https://trends.google.com/trends/explore?geo=US&q=Powerball" target="_blank" rel="noopener">Powerball</a></li>
+        <li><span class="rank">09</span><a href="https://trends.google.com/trends/explore?geo=US&q=Celtics" target="_blank" rel="noopener">Celtics</a></li>
+        <li><span class="rank">10</span><a href="https://trends.google.com/trends/explore?geo=US&q=NFL%20draft" target="_blank" rel="noopener">NFL draft</a></li>
+      </ul>
+      <ul class="trends" data-pane="de">
+        <li><span class="rank">01</span><a href="https://trends.google.com/trends/explore?geo=DE&q=Bundesliga" target="_blank" rel="noopener">Bundesliga</a></li>
+        <li><span class="rank">02</span><a href="https://trends.google.com/trends/explore?geo=DE&q=Bayern%20M%C3%BCnchen" target="_blank" rel="noopener">Bayern München</a></li>
+        <li><span class="rank">03</span><a href="https://trends.google.com/trends/explore?geo=DE&q=Steuererkl%C3%A4rung" target="_blank" rel="noopener">Steuererklärung</a></li>
+        <li><span class="rank">04</span><a href="https://trends.google.com/trends/explore?geo=DE&q=Wetter%20Berlin" target="_blank" rel="noopener">Wetter Berlin</a></li>
+        <li><span class="rank">05</span><a href="https://trends.google.com/trends/explore?geo=DE&q=DFB-Pokal" target="_blank" rel="noopener">DFB-Pokal</a></li>
+        <li><span class="rank">06</span><a href="https://trends.google.com/trends/explore?geo=DE&q=Tatort" target="_blank" rel="noopener">Tatort</a></li>
+        <li><span class="rank">07</span><a href="https://trends.google.com/trends/explore?geo=DE&q=Borussia%20Dortmund" target="_blank" rel="noopener">Borussia Dortmund</a></li>
+        <li><span class="rank">08</span><a href="https://trends.google.com/trends/explore?geo=DE&q=Eurovision" target="_blank" rel="noopener">Eurovision</a></li>
+        <li><span class="rank">09</span><a href="https://trends.google.com/trends/explore?geo=DE&q=ICE%20Streik" target="_blank" rel="noopener">ICE Streik</a></li>
+        <li><span class="rank">10</span><a href="https://trends.google.com/trends/explore?geo=DE&q=Spritpreise" target="_blank" rel="noopener">Spritpreise</a></li>
+      </ul>
+      <ul class="trends" data-pane="at">
+        <li><span class="rank">01</span><a href="https://trends.google.com/trends/explore?geo=AT&q=Peterlik%20Novichok" target="_blank" rel="noopener">Peterlik Novichok</a></li>
+        <li><span class="rank">02</span><a href="https://trends.google.com/trends/explore?geo=AT&q=ORF%20Prantner" target="_blank" rel="noopener">ORF Prantner</a></li>
+        <li><span class="rank">03</span><a href="https://trends.google.com/trends/explore?geo=AT&q=Eishockey%20%C3%96sterreich" target="_blank" rel="noopener">Eishockey Österreich</a></li>
+        <li><span class="rank">04</span><a href="https://trends.google.com/trends/explore?geo=AT&q=Nemak%20Herzogenburg" target="_blank" rel="noopener">Nemak Herzogenburg</a></li>
+        <li><span class="rank">05</span><a href="https://trends.google.com/trends/explore?geo=AT&q=Wetter%20Wien" target="_blank" rel="noopener">Wetter Wien</a></li>
+        <li><span class="rank">06</span><a href="https://trends.google.com/trends/explore?geo=AT&q=Wohnbau" target="_blank" rel="noopener">Wohnbau</a></li>
+        <li><span class="rank">07</span><a href="https://trends.google.com/trends/explore?geo=AT&q=AfD%20FP%C3%96" target="_blank" rel="noopener">AfD FPÖ</a></li>
+        <li><span class="rank">08</span><a href="https://trends.google.com/trends/explore?geo=AT&q=Bundesliga" target="_blank" rel="noopener">Bundesliga</a></li>
+        <li><span class="rank">09</span><a href="https://trends.google.com/trends/explore?geo=AT&q=Eurovision%202026" target="_blank" rel="noopener">Eurovision 2026</a></li>
+        <li><span class="rank">10</span><a href="https://trends.google.com/trends/explore?geo=AT&q=Steuerausgleich" target="_blank" rel="noopener">Steuerausgleich</a></li>
+      </ul>
     </div>
 
-  </div>
+    <!-- Social buzz -->
+    <div class="col-6 card" id="buzz">
+      <h2>Social buzz · Reddit &amp; X</h2>
+      <div class="buzz">
+        <div>
+          <h3><span class="buzz-ic rd">r</span>Reddit r/popular</h3>
+          <ul>
+            <li><a href="https://www.reddit.com/r/technology/" target="_blank" rel="noopener">Google TPU 8 specs: 3x faster training, 80% better per dollar</a><span class="buzz-meta">r/technology · 32k upvotes</span></li>
+            <li><a href="https://www.reddit.com/r/stocks/" target="_blank" rel="noopener">Tesla $25B capex: genius move or shareholder nightmare?</a><span class="buzz-meta">r/stocks · 28k</span></li>
+            <li><a href="https://www.reddit.com/r/MadeMeSmile/" target="_blank" rel="noopener">Hospital janitor returns as doctor after 10 years</a><span class="buzz-meta">r/MadeMeSmile · 45k</span></li>
+            <li><a href="https://www.reddit.com/r/worldnews/" target="_blank" rel="noopener">Hormuz blockade sends oil to $103, stagflation fears grow</a><span class="buzz-meta">r/worldnews · 18k</span></li>
+            <li><a href="https://www.reddit.com/r/austria/" target="_blank" rel="noopener">Peterlik im Novichok-Prozess freigesprochen</a><span class="buzz-meta">r/austria · 2.1k</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3><span class="buzz-ic x">X</span>X trending</h3>
+          <ul>
+            <li><a href="https://x.com/search?q=Tesla%20capex" target="_blank" rel="noopener">$TSLA $25B capex plan splits fintwit</a><span class="buzz-meta">Business · 190k posts</span></li>
+            <li><a href="https://x.com/search?q=Google%20TPU" target="_blank" rel="noopener">Google TPU 8 vs Nvidia GB300 debate</a><span class="buzz-meta">Tech · 85k</span></li>
+            <li><a href="https://x.com/search?q=Hormuz%20blockade" target="_blank" rel="noopener">Hormuz blockade, oil at $103</a><span class="buzz-meta">Geopolitics · 240k</span></li>
+            <li><a href="https://x.com/search?q=ServiceNow%20stock" target="_blank" rel="noopener">$NOW down 13%, enterprise SaaS rethink</a><span class="buzz-meta">Business · 28k</span></li>
+            <li><a href="https://x.com/search?q=Yale%20janitor%20doctor" target="_blank" rel="noopener">Yale janitor to doctor story goes viral</a><span class="buzz-meta">Inspiration · 320k</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pullq">Really need to see: the Tesla capex thread on fintwit. $25B changes the whole EV bull thesis.</div>
+    </div>
 
-  <footer>Philnews &middot; generated 2026-04-15 07:00 &middot; next edition Thu 07:00</footer>
-</div>
+    <!-- Restaurant pick (bottom) -->
+    <div class="col-12 card" id="resto">
+      <h2>Restaurant pick · product-first, natural wine</h2>
+      <div class="resto">
+        <div class="resto-emoji">🍷</div>
+        <div style="flex:1">
+          <div class="resto-name"><a href="https://www.mochi.at/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">Mochi</a></div>
+          <div class="resto-meta">1., Praterstraße 15 · Japanese-Viennese fusion, sake, natural wine · walk-ins possible</div>
+          <div class="resto-note">Tobias Müller blends Japanese precision with Austrian produce. Tiny plates, seasonal fish, unexpected sake pairings. The kind of place where you order one more dish than planned because everything on the next table looks good.</div>
+        </div>
+      </div>
+      <div class="pullq">Really need to see: the hamachi with wasabi ponzu. Go early, it fills up fast.</div>
+    </div>
+
+  </section>
+
+  <div class="footer">Philnews · delivered weekdays 7:00 AM · built for Philipp</div>
+</main>
 
 <script>
-function togglePhil(btn) {
-  var item = btn.parentNode;
-  item.classList.toggle('open');
-}
+  function togglePhil(el){ el.parentElement.classList.toggle('open'); }
+  // Auto-append "Open source ↗" link to each feed reader
+  document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('.feed-item').forEach(function(item){
+      var title = item.querySelector('.feed-title');
+      var src = item.querySelector('.feed-src');
+      var reader = item.querySelector('.feed-reader');
+      if(!title || !reader) return;
+      var q = encodeURIComponent(title.textContent + (src ? ' ' + src.textContent.split('·')[0] : ''));
+      var link = document.createElement('div');
+      link.style.marginTop = '10px';
+      link.innerHTML = '<a href="https://www.google.com/search?q=' + q + '" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;text-decoration:none;font-size:12px">Open source ↗</a>';
+      reader.appendChild(link);
+    });
+  });
+  function philTab(el){
+    var card = el.closest('.card');
+    card.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+    el.classList.add('active');
+    var key = el.getAttribute('data-tab');
+    card.querySelectorAll('.trends').forEach(function(p){
+      p.classList.toggle('active', p.getAttribute('data-pane')===key);
+    });
+  }
+  // set date
+  try {
+    var d = new Date();
+    var fmt = d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    var t = document.getElementById('today'); if(t) t.textContent = fmt;
+  } catch(e){}
 </script>
-
 </body>
 </html>

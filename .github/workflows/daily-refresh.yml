@@ -1,0 +1,54 @@
+name: Daily content refresh
+
+# Runs twice (once in summer UTC, once in winter UTC) so it always lands at
+# 06:45 Europe/Vienna. The guard step exits early on the wrong hour.
+on:
+  schedule:
+    - cron: "45 4 * * 1-5"
+    - cron: "45 5 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Guard: only 06:xx in Vienna
+        if: github.event_name == 'schedule'
+        run: |
+          HOUR=$(TZ=Europe/Vienna date +%H)
+          if [ "$HOUR" != "06" ]; then
+            echo "Not 06:xx in Vienna (currently $HOUR) — exiting."
+            exit 0
+          fi
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install deps
+        run: npm ci || npm install
+
+      - name: Generate index.html
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/generate.js
+
+      - name: Commit refreshed file
+        run: |
+          git config user.name  "philnews-bot"
+          git config user.email "philnews-bot@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Daily refresh: $(TZ=Europe/Vienna date +%Y-%m-%d)"
+            git push
+          fi
