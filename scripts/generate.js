@@ -251,6 +251,24 @@ function renderHtml(d) {
   .resto-note{font-size:13px;color:var(--ink-2)}
   .pullq{margin-top:14px;padding:10px 12px;background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:4px;font-size:12.5px;color:var(--ink-2);font-style:italic}
   .footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0}
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#e8e8e8;--ink-2:#a8a8a8;--muted:#707070;--line:#2a2a2a;
+      --bg:#111;--surface:#181818;--surface-2:#0e0e0e;
+      --accent-soft:#2a1812;
+      --success-soft:#12261c;
+      --danger-soft:#2a1616;
+      --warn-soft:#2a2010;
+      --good-soft:#12261c;
+      --shadow-sm:0 1px 2px rgba(0,0,0,0.3);
+    }
+    .tldr-card{background:linear-gradient(180deg,var(--accent-soft) 0%,var(--surface) 60%);border-color:#3a2218}
+    .good-card{background:linear-gradient(180deg,var(--good-soft) 0%,var(--surface) 70%);border-color:#1e3a2a}
+    .good-item{border-bottom-color:#1e3a2a}
+    .cal{background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,0.3)}
+    .cal-m{border-bottom-color:rgba(255,255,255,0.08)}
+    .buzz-ic.x{background:#fff;color:#000}
+  }
 </style>
 </head>
 <body>
